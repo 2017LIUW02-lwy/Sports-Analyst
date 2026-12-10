@@ -1,0 +1,39 @@
+name: Football import tests
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  football-import:
+    name: Football import tests (Python 3.12)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Check SQLite version
+        run: |
+          python - <<'PY'
+          import sqlite3
+
+          print(f"SQLite runtime: {sqlite3.sqlite_version}")
+          if sqlite3.sqlite_version_info < (3, 38, 0):
+              raise SystemExit(
+                  f"SQLite 3.38.0 or newer is required, found {sqlite3.sqlite_version}."
+              )
+          PY
+
+      - name: Run football importer tests
+        run: python -B football/tests/test_import_history.py -v

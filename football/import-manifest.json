@@ -1,0 +1,53 @@
+{
+  "provider": "Football-Data.co.uk",
+  "retrieval": "Google Drive ordinary text fetch, UTF-8 serialized",
+  "source_directory": "Sports-Analyst-Data/football/raw/Football-Data.co.uk",
+  "verification_report_name": "football_upload_verification_2026-12-10",
+  "files": [
+    {
+      "filename": "E0.csv",
+      "league": "E0",
+      "season": "2021-22",
+      "sha256": "335afcbabeb2939fa10ab39ba3e8215072d0b577cb8d0705c1e44c56e934e703",
+      "bytes": 175363,
+      "rows": 380,
+      "columns": 106
+    },
+    {
+      "filename": "E0-1.csv",
+      "league": "E0",
+      "season": "2022-23",
+      "sha256": "8442792d3b614c94ea3cf381bd2736805889cc1713169035368fff19c3d02380",
+      "bytes": 176180,
+      "rows": 380,
+      "columns": 106
+    },
+    {
+      "filename": "E0-2.csv",
+      "league": "E0",
+      "season": "2023-24",
+      "sha256": "b2e057b0ed959f198b0f63d2391c01239f3608e6de5db68edab3f88e04d07ff3",
+      "bytes": 172196,
+      "rows": 380,
+      "columns": 106
+    },
+    {
+      "filename": "E0-3.csv",
+      "league": "E0",
+      "season": "2024-25",
+      "sha256": "d0c8ce4a96d886cf60cf101f570f4a3893844226f91c7bd769eb568c49edbfa4",
+      "bytes": 197110,
+      "rows": 380,
+      "columns": 120
+    },
+    {
+      "filename": "E0-4.csv",
+      "league": "E0",
+      "season": "2025-26",
+      "sha256": "3e3a8352f9ada6789c508d6ca184424421fed56a30400904a4a327c583407e62",
+      "bytes": 203438,
+      "rows": 380,
+      "columns": 132
+    }
+  ]
+}
