@@ -1,0 +1,62 @@
+{
+  "protocol_id": "football-phase6-v1",
+  "frozen_at_utc": "2026-12-11T06:53:43Z",
+  "competition": "ENG-PL",
+  "target_fixtures": 380,
+  "cohort_order": "first 380 verified actual kickoffs strictly after the freeze, sort by actual UTC kickoff then match ID",
+  "phase5_github_commit": "91e4ecda550c2164354266b43382484b152e8253",
+  "phase5_tree": "9bc588bada5a0cee519785a909a795555d9a4121",
+  "historical_database_sha256": "929500c94fbc2642b7c793d9aff3257ab2aca7e0efd1a31560331483e0c6aac7",
+  "historical_sources": {
+    "openfootball_json_commit": "e0819dc1af0f2e38c95e7c402529725d16316b71",
+    "openfootball_england_commit": "c889666310d4b0197d5e74a3a2d0946b78473fbc"
+  },
+  "parameter_origin": "Phase 3 Fold 3 validation-only selections; raw probabilities",
+  "models": {
+    "elo": {
+      "version": "phase6-elo-v1",
+      "initial_rating": 1500,
+      "k": 40,
+      "home_advantage": 50,
+      "draw_weight": 0.9,
+      "update": "replay eligible history chronologically; match-day updates apply together after all matches that day",
+      "sparse_team": "use standard Elo with 1500 initialization for an unseen team; mark under-ten histories"
+    },
+    "poisson": {
+      "version": "phase6-poisson-v1",
+      "implementation": "penaltyblog 1.13.2 PoissonGoalsModel",
+      "xi": 0.005,
+      "max_goals": 15,
+      "normalize": true
+    },
+    "bivariate_poisson": {
+      "version": "phase6-bivariate-poisson-v1",
+      "implementation": "penaltyblog 1.13.2 BivariatePoissonGoalModel",
+      "xi": 0.005,
+      "max_goals": 15,
+      "normalize": true
+    }
+  },
+  "training": {
+    "window_days": 1095,
+    "minimum_matches": 200,
+    "minimum_team_appearances_goal_models": 10,
+    "football_day_timezone": "Europe/London",
+    "rule": "earlier football calendar dates only; use results evidenced no later than the freeze; exclude every registered holdout fixture; never use post-freeze outcomes in primary forecasts"
+  },
+  "features": ["historical_full_time_home_goals", "historical_full_time_away_goals", "home_team_id", "away_team_id", "venue", "historical_fixture_date"],
+  "probability_calibration": "none",
+  "metrics": {
+    "primary": "multiclass_log_loss",
+    "probability_floor": 1e-15,
+    "brier": "sum of three squared class errors, averaged over eligible fixtures",
+    "accuracy": "H,D,A argmax; ties broken in that order",
+    "ece": "H/D/A one-vs-rest separately; 10 equal-width bins; weighted absolute calibration gap",
+    "uncertainty": "paired 10000-draw ISO-week block bootstrap; Holm for the two primary model-v-Elo comparisons",
+    "missing": "retained in denominator for coverage; paired metrics on identical fixtures with timely predictions"
+  },
+  "source_policy": {
+    "allowed_types": ["official", "licensed_authoritative"],
+    "required": "rights reviewed and cited, source fixture ID, explicit timezone and kickoff, verified schedule status and SHA-256 of original captured bytes"
+  }
+}
